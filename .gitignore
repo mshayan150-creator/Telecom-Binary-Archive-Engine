@@ -1,0 +1,5 @@
+*.o
+a2_*
+*.bin
+*.exe
+network_logs.csv
