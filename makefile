@@ -9,7 +9,7 @@ SRC = main.c migration.c archive.c analytics.c linked_list.c
 OBJ = $(SRC:.c=.o)
 
 # Final executable
-TARGET = a2_1384496
+TARGET = a2_[Redacted]
 
 # Default rule: build executable
 all: $(TARGET)
