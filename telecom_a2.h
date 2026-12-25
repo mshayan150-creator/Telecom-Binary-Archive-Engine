@@ -1,6 +1,5 @@
 /*
     Name: [Student Name]
-    Student ID: [Student ID]
     Due Date: March 6th, at 11:59pm
     Course: CIS*2500
 
