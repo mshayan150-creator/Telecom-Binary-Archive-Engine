@@ -1,98 +1,40 @@
-\# Telecom Network Binary Archive \& Migration System
+# Telecom Binary Archive Engine
 
+A modular C11 application for converting telecom call-detail records from CSV into binary archives, restoring records, and performing in-memory analytics.
 
+## Capabilities
 
-A C-based telecom log processing system developed as university coursework for CIS\*2500 at the University of Guelph.
+- Dynamically allocate record arrays and serialize records to binary files.
+- Validate archive size and restore records for subsequent processing.
+- Calculate aggregate and maximum data usage recursively.
+- Construct singly linked lists from archived records, count dropped calls by tower, and remove records by user.
+- Release allocated arrays and linked-list nodes.
 
+## Architecture
 
+| Module | Responsibility |
+| --- | --- |
+| migration.c | CSV ingestion and binary serialization |
+| archive.c | Archive validation and restoration |
+| analytics.c | Recursive usage aggregation |
+| linked_list.c | Linked-list construction, filtering and cleanup |
+| main.c | Demonstration of the processing pipeline |
+| telecom_a2.h | Shared data structures and interfaces |
 
-The project processes Call Detail Records (CDRs), migrating CSV data into dynamically allocated memory, archiving records in binary format, restoring archived data, performing recursive analytics, and managing records through a singly linked list.
+## Build and run
 
+Requires GCC and Make.
 
-
-\## Features
-
-
-
-\- CSV data migration using dynamic memory allocation
-
-\- Binary file archiving and restoration
-
-\- Binary archive validation using file size
-
-\- Recursive data aggregation and maximum-usage analysis
-
-\- Singly linked list construction and manipulation
-
-\- Memory-safe allocation and deallocation
-
-\- Modular C program design
-
-\- Makefile-based compilation
-
-
-
-\## Concepts Demonstrated
-
-
-
-\- C
-
-\- Dynamic memory management
-
-\- `malloc`, `calloc`, and `free`
-
-\- Binary file I/O
-
-\- `fread`, `fwrite`, `fseek`, and `ftell`
-
-\- Recursion
-
-\- Singly linked lists
-
-\- Pointers and pointer manipulation
-
-\- Memory safety
-
-\- Make
-
-\- Git
-
-
-
-\## Project Structure
-
-
-
-| File | Purpose |
-
-|---|---|
-
-| `migration.c` | Loads CSV records into dynamic memory and archives them in binary format |
-
-| `archive.c` | Validates and restores binary archives |
-
-| `analytics.c` | Performs recursive usage analysis |
-
-| `linked\_list.c` | Builds and manages the linked-list representation of records |
-
-| `main.c` | Program testing and execution |
-
-| `telecom\_a2.h` | Shared data structures and function declarations |
-
-| `makefile` | Automates compilation |
-
-
-
-\## Build
-
-
-
-Compile the project using:
-
-
-
-```bash
-
+```sh
 make
+./telecom_archive
+make clean
+```
 
+Provide a compatible `network_logs.csv` in the working directory before running. The demonstration writes `test.bin`. Records contain user ID, call duration, data usage, tower ID and success status.
+
+## Engineering considerations
+
+The binary format stores native C structures and is not guaranteed portable across architectures or compiler layouts. Recursive analytics use stack space proportional to record count. Archive validation is structural rather than cryptographic. Further improvements include portable serialization, malformed-input testing and iterative analytics for large datasets.
+
+Originally developed for CIS*2500 at the University of Guelph. Academic project by Muhammad Shayan.
